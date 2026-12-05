@@ -1,5 +1,7 @@
 import './orderSection.css'
+
 import type { OrderItem } from '../../types.ts'
+
 import TrashIcon from '../../assets/icons/trashIcon.tsx'
 
 interface Props {
@@ -32,7 +34,9 @@ const OrderSection = (props: Props) => {
                                   <span className="order-price">{ itemTotal } KGS</span>
                                   <button type="button"
                                           className="remove-btn"
-                                          onClick={ () => removeOrder(order.id) }><TrashIcon/>
+                                          aria-label={`Delete ${order.name}`}
+                                          onClick={ () => removeOrder(order.id) }>
+                                      <TrashIcon aria-hidden="true"/>
                                   </button>
                               </div>
                           </div>
