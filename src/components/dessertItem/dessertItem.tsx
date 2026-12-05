@@ -1,10 +1,15 @@
 import './dessertItem.css';
-import type { DessertProps } from '../../types.ts'
 
-const DessertItem = (props: DessertProps) => {
-    const { name, price, image } = props;
+interface Props {
+    name: string;
+    price: number;
+    image: string;
+    addOrder: () => void;
+}
+const DessertItem = (props: Props) => {
+    const { name, price, image, addOrder } = props;
     return (
-        <button className="dessert-item">
+        <button className="dessert-item" onClick={ addOrder }>
             <img className="dessert-img" src={ image } alt={ name }/>
             <div>
                 <p className="dessert-name">{name}</p>

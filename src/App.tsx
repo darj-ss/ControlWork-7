@@ -10,12 +10,16 @@ import eclairImage from './assets/images/eclair.jpg'
 import tiramisuImage from './assets/images/tiramisu.jpg'
 
 import DessertItem from './components/dessertItem/dessertItem.tsx'
+
+
 import type { DessertProps } from './types.ts'
 
 
-interface SelectedDesserts {
+interface OrderItem {
   name: string;
   id: string;
+  price: number;
+  count: number;
 }
 
 const DESSERTS: DessertProps[] = [
@@ -28,17 +32,56 @@ const DESSERTS: DessertProps[] = [
 ];
 
 const App = ()=> {
-  const [desserts, setDesserts] = useState<SelectedDesserts[]>([]);
+  const [orders, setOrders] = useState<OrderItem[]>([]);
+
+  const addOrder = (dessert: DessertProps) => {
+    setOrders(prev => {
+      const existingIndex = prev.findIndex((item) => item.name === dessert.name);
+
+      if (existingIndex !== -1) {
+        return prev.map((item, index) =>
+          index === existingIndex ? { ...item, count: item.count + 1 } : item
+        );
+      }
+      return [
+          ...prev,
+        {
+          name: dessert.name,
+          id: dessert.name,
+          price: dessert.price,
+          count: 1,
+        }
+      ]
+    })
+    console.log(orders);
+  };
+
 
   return (
     <div className="container main-container">
-      <div className="order-section"></div>
+      <div className="order-section">
+        <h3>Order details: </h3>
+        <div className="orders-wrap">
+          {orders.map((order) => {
+            return (
+                <div className="order-item" key={order.id}>
+                  <p className="order-name">{ order.name }</p>
+                </div>
+            )
+          })}
+        </div>
+      </div>
+
       <div className="desserts-section">
         <h3>Desserts</h3>
         <div className="desserts-wrap">
           {DESSERTS.map((dessert) => {
             return (
-                <DessertItem name={ dessert.name } price={ dessert.price } image={ dessert.image }/>
+                <DessertItem name={ dessert.name }
+                             price={ dessert.price }
+                             image={ dessert.image }
+                             key={ dessert.name }
+                             addOrder={ () => addOrder(dessert) }/>
             )
           })}
         </div>
