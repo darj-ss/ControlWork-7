@@ -1,0 +1,30 @@
+.dessert-img {
+    width: 130px;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    border-top-left-radius: 33px;
+    border-bottom-left-radius: 33px;
+}
+.dessert-item {
+    background-color: transparent;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: auto auto;
+    outline: transparent;
+    border: 1px solid var(--border);
+    border-radius: 33px;
+    padding: 0 12px 0 0;
+}
+.dessert-name {
+    font-weight: 500;
+    font-size: 18px;
+    text-align: left;
+}
+.dessert-price {
+    font-size: 14px;
+    text-align: left;
+}
+.dessert-price span {
+    color: var(--text-secondary);
+}
