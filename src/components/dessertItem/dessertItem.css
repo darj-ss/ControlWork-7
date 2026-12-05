@@ -10,16 +10,22 @@
     background-color: transparent;
     cursor: pointer;
     display: grid;
+    gap: 10px;
     grid-template-columns: auto auto;
     outline: transparent;
     border: 1px solid var(--border);
     border-radius: 33px;
     padding: 0 12px 0 0;
+    transition: box-shadow 0.2s;
+}
+.dessert-item:hover {
+    box-shadow: 0 20px 25px -10px rgba(0, 0, 0, 0.2);
 }
 .dessert-name {
     font-weight: 500;
     font-size: 18px;
     text-align: left;
+    color: var(--primary);
 }
 .dessert-price {
     font-size: 14px;
