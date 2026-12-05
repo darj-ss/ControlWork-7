@@ -1,16 +1,19 @@
 import './orderSection.css'
-import type { OrderItem } from '../../types.ts';
+import type { OrderItem } from '../../types.ts'
+import TrashIcon from '../../assets/icons/trashIcon.tsx'
 
 interface Props {
     orders: OrderItem[];
     totalPrice: number;
+    removeOrder: (id: string) => void;
 }
 const OrderSection = (props: Props) => {
-  return (
+  const { orders, totalPrice, removeOrder } = props;
+    return (
       <div className="order-section">
           <h3 className="order-title">Order details: </h3>
 
-          { props.orders.length === 0 ? (
+          { orders.length === 0 ? (
               <>
                   <p>Order is empty!</p>
                   <p>Please add some items!</p>
@@ -18,7 +21,7 @@ const OrderSection = (props: Props) => {
           ) : (
               <>
               <div className="orders-wrap">
-                  {props.orders.map((order) => {
+                  {orders.map((order) => {
                       const itemTotal = order.price * order.count;
 
                       return (
@@ -27,15 +30,16 @@ const OrderSection = (props: Props) => {
                               <div className="order-info">
                                   <span className="order-counter">x { order.count }</span>
                                   <span className="order-price">{ itemTotal } KGS</span>
-                                  <button>Delete</button>
+                                  <button type="button"
+                                          className="remove-btn"
+                                          onClick={ () => removeOrder(order.id) }><TrashIcon/>
+                                  </button>
                               </div>
                           </div>
                       )
                   })}
               </div>
-                  {props.orders.length > 0 && (
-                      <p className="total-price">Total price: { props.totalPrice } KGS</p>
-                  )}
+                  <p className="total-price">Total price: { totalPrice } KGS</p>
               </>
           )}
       </div>

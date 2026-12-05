@@ -49,13 +49,17 @@ const App = ()=> {
     })
   };
 
+  const removeOrder = (id: string) => {
+    setOrders(prev => prev.filter((item) => item.id !== id));
+  }
+
   const totalPrice = orders.reduce((sum, order) =>
     sum + order.price * order.count, 0
   );
 
   return (
     <div className="container main-container">
-      <OrderSection orders={ orders } totalPrice={ totalPrice }/>
+      <OrderSection orders={ orders } totalPrice={ totalPrice } removeOrder={ removeOrder }/>
 
       <div className="desserts-section">
         <h3>Desserts</h3>

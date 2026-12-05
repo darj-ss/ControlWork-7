@@ -3,6 +3,8 @@
   --text-secondary: #acacac;
   --bg: #fff;
   --border: #dfdddd;
+  --btn-bg-hover: #dfdddd;
+
   --primary: #6C4A3C;
 
   color: var(--text);
