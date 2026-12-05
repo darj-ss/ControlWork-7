@@ -12,18 +12,16 @@
 .remove-btn:hover {
     background-color: var(--btn-bg-hover);
 }
+.remove-btn:active {
+    background-color: var(--btn-bg-active);
+}
 .order-section {
-    min-width: 300px;
+    min-width: 380px;
 }
 .order-title {
     font-weight: 400;
     color: var(--text-secondary);
     font-size: 16px;
-}
-.desserts-wrap {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
 }
 .order-item {
     display: grid;
@@ -54,4 +52,11 @@
 .order-counter {
     color: var(--text-secondary);
     font-size: 14px;
+}
+.total-price span {
+    font-weight: 500;
+}
+.total-price {
+    border-top: 2px solid var(--primary);
+    padding-top: 20px;
 }

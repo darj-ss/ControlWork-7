@@ -4,11 +4,14 @@
   --bg: #fff;
   --border: #dfdddd;
   --btn-bg-hover: #dfdddd;
+  --btn-bg-active: #c3c1c1;
+  --main-bg: #F7EBDD;
+  --accent: #EE7348;
 
   --primary: #6C4A3C;
 
   color: var(--text);
-  background: var(--bg);
+  background: var(--main-bg);
   font-size: 16px;
 
   font-family: "Open Sans", sans-serif;

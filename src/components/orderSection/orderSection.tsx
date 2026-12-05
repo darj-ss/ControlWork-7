@@ -39,7 +39,8 @@ const OrderSection = (props: Props) => {
                       )
                   })}
               </div>
-                  <p className="total-price">Total price: { totalPrice } KGS</p>
+                  <p className="total-price">
+                      <span>Total price:</span> { totalPrice } KGS</p>
               </>
           )}
       </div>

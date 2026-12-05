@@ -11,7 +11,7 @@
     cursor: pointer;
     display: grid;
     gap: 10px;
-    grid-template-columns: auto auto;
+    grid-template-columns: fit-content(100%) auto;
     outline: transparent;
     border: 1px solid var(--border);
     border-radius: 33px;
@@ -26,6 +26,8 @@
     font-size: 18px;
     text-align: left;
     color: var(--primary);
+    height: 40px;
+    text-wrap: wrap;
 }
 .dessert-price {
     font-size: 14px;
@@ -33,4 +35,6 @@
 }
 .dessert-price span {
     color: var(--text-secondary);
+    display: block;
+    margin-bottom: 5px;
 }
