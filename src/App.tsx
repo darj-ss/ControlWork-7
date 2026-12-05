@@ -10,17 +10,11 @@ import eclairImage from './assets/images/eclair.jpg'
 import tiramisuImage from './assets/images/tiramisu.jpg'
 
 import DessertItem from './components/dessertItem/dessertItem.tsx'
+import OrderSection from './components/orderSection/orderSection.tsx'
 
-
+import type { OrderItem } from './types.ts';
 import type { DessertProps } from './types.ts'
 
-
-interface OrderItem {
-  name: string;
-  id: string;
-  price: number;
-  count: number;
-}
 
 const DESSERTS: DessertProps[] = [
   { name: 'tartlet', price: 150, image: tartletImage },
@@ -61,27 +55,7 @@ const App = ()=> {
 
   return (
     <div className="container main-container">
-      <div className="order-section">
-        <h3 className="order-title">Order details: </h3>
-        <div className="orders-wrap">
-          {orders.map((order) => {
-            const itemTotal = order.price * order.count;
-
-            return (
-                <div className="order-item" key={order.id}>
-                  <p className="order-name">{ order.name }</p>
-                  <div className="order-info">
-                    <span className="order-counter">x { order.count }</span>
-                    <span className="order-price">{ itemTotal } KGS</span>
-                  </div>
-                </div>
-            )
-          })}
-        </div>
-        {orders.length > 0 && (
-            <p className="total-price">Total price: { totalPrice } KGS</p>
-        )}
-      </div>
+      <OrderSection orders={ orders } totalPrice={ totalPrice }/>
 
       <div className="desserts-section">
         <h3>Desserts</h3>
