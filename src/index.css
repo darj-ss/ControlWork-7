@@ -1,0 +1,18 @@
+:root {
+  --text: #08060d;
+  --bg: #fff;
+
+  color: var(--text);
+  background: var(--bg);
+
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-variation-settings:
+          "wdth" 100;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
