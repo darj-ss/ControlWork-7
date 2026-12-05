@@ -56,6 +56,9 @@ const App = ()=> {
     console.log(orders);
   };
 
+  const totalPrice = orders.reduce((sum, order) =>
+    sum + order.price * order.count, 0
+  );
 
   return (
     <div className="container main-container">
@@ -63,13 +66,20 @@ const App = ()=> {
         <h3>Order details: </h3>
         <div className="orders-wrap">
           {orders.map((order) => {
+            const itemTotal = order.price * order.count;
+
             return (
                 <div className="order-item" key={order.id}>
                   <p className="order-name">{ order.name }</p>
+                  <span className="order-counter">x { order.count }</span>
+                  <span className="order-price">{ itemTotal }</span>
                 </div>
             )
           })}
         </div>
+        {orders.length > 0 && (
+            <p className="total-price">Total price: { totalPrice } KGS</p>
+        )}
       </div>
 
       <div className="desserts-section">
